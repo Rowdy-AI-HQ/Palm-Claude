@@ -1,0 +1,13 @@
+{
+  "name": "Palm — Rowdy AI",
+  "short_name": "Palm",
+  "description": "Palm, Rowdy AI's original Claude-style AI chat. App launches Christmas Day, December 25, 2026 (America/Chicago).",
+  "start_url": "app.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6ef",
+  "theme_color": "#c25e3a",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
