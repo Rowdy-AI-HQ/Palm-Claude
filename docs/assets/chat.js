@@ -1,4 +1,5 @@
 // Palm chat client: Palm Worker first, APIv2 direct fallback.
+// APIv2 contract: POST /chat { message, history }. Palm Worker: { messages }.
 // Conversations + usage are kept in this browser (localStorage) only.
 (function () {
   var box = document.querySelector("[data-messages]");
@@ -29,14 +30,24 @@
     return bubble;
   }
   if (!history.length) {
-    render("assistant", "Hello, I'm Palm — Rowdy AI's original Claude-style assistant. Ask me to explain, write, plan, or code something.");
+    render("assistant", "Hello, I'm Palm — Rowdy AI's original Claude-style assistant. Ask me to explain, write, plan, or code something. My app launches Christmas Day, December 25, 2026!");
   } else {
     history.forEach(function (m) { render(m.role, m.content); });
   }
   function post(base, messages) {
+    var payload;
+    if (base === window.PALM.apiv2) {
+      var last = messages[messages.length - 1];
+      payload = {
+        message: "You are Palm, Rowdy AI's original Claude-style assistant (CEO Ji, Boss Wally, Manager Coding Bot). The Palm app launches Christmas Day, December 25, 2026 (America/Chicago).\n\nUser: " + (last ? last.content : ""),
+        history: messages.slice(0, -1).slice(-8),
+      };
+    } else {
+      payload = { messages: messages };
+    }
     return fetch(base + "/chat", {
       method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ messages: messages }),
+      body: JSON.stringify(payload),
     }).then(function (r) {
       return r.json().then(function (d) {
         if (!r.ok || !(d.reply || d.message)) throw new Error("bad reply");
