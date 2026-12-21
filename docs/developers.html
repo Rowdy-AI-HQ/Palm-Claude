@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Developers — Palm by Rowdy AI</title><meta name="description" content="Palm Worker and APIv2 endpoints, examples, and deploy instructions.">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="site"><div class="wrap nav"><a class="logo" href="index.html"><span class="mark">🌴</span> Palm</a>
+<nav><a href="index.html">Home</a><a href="chat.html">Chat</a><a href="features.html">Features</a><a href="usage.html">Usage</a><a href="developers.html">Developers</a><a href="about.html">About</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><p class="eyebrow">Developers</p><h1>Build on Palm.</h1>
+<p class="lede">A small, friendly JSON API on Cloudflare Workers, fronting Rowdy's APIv2.</p>
+<p><span class="pill status" data-health="palm">Palm Worker: checking…</span>
+<span class="pill status" data-health="apiv2">APIv2: checking…</span></p></section>
+<section><h2>Endpoints</h2>
+<table><tr><th>Route</th><th>Description</th></tr>
+<tr><td><code>GET /</code></td><td>Service info, leadership, routes, upstream.</td></tr>
+<tr><td><code>GET /health</code></td><td>{ ok, status, service, version, time }</td></tr>
+<tr><td><code>GET /version</code></td><td>Service name and version.</td></tr>
+<tr><td><code>POST /chat</code></td><td>Chat via APIv2 with Palm's system prompt. Body: {"message":"hello"} or {"messages":[...]}.</td></tr>
+<tr><td><code>GET /usage</code></td><td>Chats, requests, fallbacks, estimated tokens.</td></tr></table>
+<p class="muted">Base URL: <a href="https://palm-claude.areturns13.workers.dev">https://palm-claude.areturns13.workers.dev</a> · Upstream: <a href="https://apiv2.areturns13.workers.dev/chat">https://apiv2.areturns13.workers.dev/chat</a>. All responses are JSON with CORS enabled.</p></section>
+<section><h2>Try it</h2>
+<pre>curl https://palm-claude.areturns13.workers.dev/health
+
+curl -X POST https://palm-claude.areturns13.workers.dev/chat \
+  -H "content-type: application/json" \
+  -d '{"message":"Hello Palm, who built you?"}'
+
+curl https://palm-claude.areturns13.workers.dev/usage</pre></section>
+<section><h2>Run it yourself</h2>
+<pre>git clone https://github.com/Rowdy-AI-HQ/Palm-Claude.git
+cd Palm-Claude
+npm test          # Worker tests
+npm run dev       # local Worker via Wrangler
+npm run deploy    # deploy palm-claude to Cloudflare</pre>
+<p class="muted">Or run the “Deploy Palm Worker” GitHub Actions workflow (needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets, same pattern as APIv2). This site is GitHub Pages from the docs/ folder.</p></section>
+</main><footer class="site"><div class="wrap">🌴 <strong>Palm</strong> by Rowdy AI — CEO Ji · Boss Wally · Manager Coding Bot · <a href="https://github.com/Rowdy-AI-HQ/Palm-Claude">GitHub</a> · © <span data-year></span> Rowdy AI</div></footer>
+<script src="assets/app.js"></script></body></html>
