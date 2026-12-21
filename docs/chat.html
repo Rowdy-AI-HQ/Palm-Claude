@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chat with Palm — Rowdy AI</title>
+<meta name="description" content="Chat with Palm, Rowdy AI's original Claude-style assistant, powered by APIv2.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌴</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="index.html"><span class="mark">🌴</span> Palm</a>
+<nav>
+<a href="index.html">Home</a><a href="chat.html">Chat</a><a href="features.html">Features</a>
+<a href="usage.html">Usage</a><a href="developers.html">Developers</a><a href="about.html">About</a>
+</nav></div></header>
+<main class="wrap">
+<div class="chat-shell">
+<aside class="sidebar">
+<button class="new" data-clear>+ New chat</button>
+<button data-suggest="Explain what you can do, Palm.">What can Palm do?</button>
+<button data-suggest="Write a short poem about a palm tree at sunset.">Write a poem</button>
+<button data-suggest="Give me a 5-step plan to launch a small app.">Plan a launch</button>
+<button data-suggest="Write a JavaScript function that reverses a string, with an example.">Write some code</button>
+<button data-copy>Copy conversation</button>
+<p class="muted" style="font-size:.85rem">History stays in your browser. Answers come from Palm's Cloudflare Worker, powered by APIv2.</p>
+<p><span class="pill status" data-health="palm">Palm Worker: checking…</span></p>
+<p><span class="pill status" data-health="apiv2">APIv2: checking…</span></p>
+</aside>
+<div class="chat-main">
+<div class="messages" data-messages aria-live="polite"></div>
+<div class="composer">
+<form class="box" data-composer>
+<textarea data-input rows="1" placeholder="Message Palm… (Enter to send, Shift+Enter for a new line)" aria-label="Message Palm"></textarea>
+<button class="send" data-send type="submit" aria-label="Send">↑</button>
+</form>
+<p class="muted" style="text-align:center;font-size:.82rem">Palm can make mistakes. Check important information. Not affiliated with Anthropic.</p>
+</div>
+</div>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+🌴 <strong>Palm</strong> by Rowdy AI — CEO Ji · Boss Wally · Manager Coding Bot ·
+<a href="https://github.com/Rowdy-AI-HQ/Palm-Claude">GitHub</a> · © <span data-year></span> Rowdy AI
+</div></footer>
+<script src="assets/app.js"></script>
+<script src="assets/chat.js"></script>
+</body></html>
