@@ -1,0 +1,14 @@
+{
+  "name": "palm-claude",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Palm - Rowdy AI original Claude-style AI chat. Own Cloudflare Worker fronting APIv2, multi-page GitHub Pages site.",
+  "scripts": {
+    "test": "node --test",
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy",
+    "check": "node --check worker/worker.js && node --check docs/assets/app.js && node --check docs/assets/chat.js && node --test"
+  },
+  "engines": { "node": ">=20" }
+}
