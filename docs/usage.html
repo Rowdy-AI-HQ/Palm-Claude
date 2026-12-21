@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Usage — Palm by Rowdy AI</title><meta name="description" content="Live Palm Worker and browser usage statistics.">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="site"><div class="wrap nav"><a class="logo" href="index.html"><span class="mark">🌴</span> Palm</a>
+<nav><a href="index.html">Home</a><a href="chat.html">Chat</a><a href="features.html">Features</a><a href="usage.html">Usage</a><a href="developers.html">Developers</a><a href="about.html">About</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><p class="eyebrow">Usage</p><h1>See Palm at work.</h1>
+<p class="lede">Live counters from Palm's own Cloudflare Worker, plus your usage in this browser.</p>
+<p><span class="pill status" data-health="palm">Palm Worker: checking…</span>
+<span class="pill status" data-health="apiv2">APIv2: checking…</span></p></section>
+<section><h2>Palm Worker (server)</h2>
+<p class="muted">From <a href="https://palm-claude.areturns13.workers.dev/usage">palm-claude.areturns13.workers.dev/usage</a>. Counters are best-effort in-isolate and reset when Cloudflare recycles the Worker; token counts are character estimates.</p>
+<div class="grid" data-server-usage><p class="muted">Loading server usage…</p></div></section>
+<section><h2>You (this browser)</h2>
+<div class="grid" data-local-usage><p class="muted">Loading your usage…</p></div>
+<p><button class="btn ghost" data-reset-usage>Reset my browser usage</button> <a class="btn" href="chat.html">Chat with Palm →</a></p></section>
+<section><h2>How usage is counted</h2>
+<table><tr><th>Metric</th><th>Meaning</th></tr>
+<tr><td>Chats served</td><td>POST /chat calls handled by the Palm Worker.</td></tr>
+<tr><td>Requests</td><td>All Worker requests, including /health and /usage.</td></tr>
+<tr><td>Est. tokens</td><td>Input + output characters divided by 4 — an estimate, not billing.</td></tr>
+<tr><td>Fallbacks</td><td>Chats answered locally because APIv2 did not respond.</td></tr></table>
+<p class="muted">For durable quotas or billing, Rowdy AI can move counters to Cloudflare KV or D1 — see the README.</p></section>
+</main><footer class="site"><div class="wrap">🌴 <strong>Palm</strong> by Rowdy AI — CEO Ji · Boss Wally · Manager Coding Bot · <a href="https://github.com/Rowdy-AI-HQ/Palm-Claude">GitHub</a> · © <span data-year></span> Rowdy AI</div></footer>
+<script src="assets/app.js"></script></body></html>
