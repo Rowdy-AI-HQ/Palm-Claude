@@ -96,3 +96,15 @@ CI (.github/workflows/ci.yml) runs syntax checks, tests, and site-file checks on
 - Org: https://github.com/Rowdy-AI-HQ
 - APIv2: https://github.com/Rowdy-AI-HQ/APIv2
 - Palm-Claude: https://github.com/Rowdy-AI-HQ/Palm-Claude
+
+## 🎄 Palm App — out Christmas Day
+
+**The Palm app launches Christmas Day, December 25, 2026 at 12:00 AM
+America/Chicago** (2026-12-25T06:00:00Z).
+
+- Live countdown (days/hours/minutes/seconds, updating every second):
+  https://rowdy-ai-hq.github.io/Palm-Claude/ and
+  https://rowdy-ai-hq.github.io/Palm-Claude/app.html
+- App version in this repo: app/ (see app/README.md), implemented as an
+  installable PWA — docs/app.html, docs/manifest.webmanifest, docs/sw.js,
+  docs/assets/icon.svg.
