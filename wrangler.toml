@@ -1,0 +1,9 @@
+# Palm-Claude — own Cloudflare Worker for Rowdy AI's Palm assistant.
+name = "palm-claude"
+main = "worker/worker.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[vars]
+APIV2_URL = "https://apiv2.areturns13.workers.dev"
+SERVICE_VERSION = "1.0.0"
