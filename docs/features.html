@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Features — Palm by Rowdy AI</title><meta name="description" content="What Palm, Rowdy AI's Claude-style assistant, can do.">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="site"><div class="wrap nav"><a class="logo" href="index.html"><span class="mark">🌴</span> Palm</a>
+<nav><a href="index.html">Home</a><a href="chat.html">Chat</a><a href="features.html">Features</a><a href="usage.html">Usage</a><a href="developers.html">Developers</a><a href="about.html">About</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><p class="eyebrow">Features</p><h1>Thoughtful by default.</h1>
+<p class="lede">Palm pairs a calm, Claude-style conversation experience with Rowdy AI's own infrastructure.</p>
+<p><a class="btn" href="chat.html">Try Palm →</a></p></section>
+<section><div class="grid">
+<div class="card"><div class="icon">✍️</div><h3>Writing</h3><p class="muted">Drafts, rewrites, summaries, poems, and emails in a clear, warm voice.</p></div>
+<div class="card"><div class="icon">🧠</div><h3>Reasoning</h3><p class="muted">Step-by-step explanations, comparisons, pros and cons, and honest uncertainty.</p></div>
+<div class="card"><div class="icon">💻</div><h3>Code</h3><p class="muted">Functions, debugging help, and explanations — managed, naturally, by Coding Bot.</p></div>
+<div class="card"><div class="icon">🗂️</div><h3>Planning</h3><p class="muted">Launch plans, study plans, checklists, and breaking big goals into next steps.</p></div>
+<div class="card"><div class="icon">💾</div><h3>Local history</h3><p class="muted">Your conversation is stored only in your browser, with copy and new-chat controls.</p></div>
+<div class="card"><div class="icon">🛟</div><h3>Graceful fallback</h3><p class="muted">Palm Worker → APIv2 direct → friendly local reply, so chat degrades gently, never blankly.</p></div>
+</div></section>
+<section><h2>Under the hood</h2>
+<table><tr><th>Piece</th><th>What it does</th></tr>
+<tr><td>Palm Worker</td><td>Own Cloudflare Worker: identity, validation, /chat, /usage, /health, CORS.</td></tr>
+<tr><td>APIv2</td><td>Rowdy's chat service at apiv2.areturns13.workers.dev/chat does the answering.</td></tr>
+<tr><td>GitHub Pages</td><td>This multi-page site, straight from the Palm-Claude repo.</td></tr>
+<tr><td>Tests + CI</td><td>Node tests for the Worker run on every push via GitHub Actions.</td></tr></table>
+</section></main><footer class="site"><div class="wrap">🌴 <strong>Palm</strong> by Rowdy AI — CEO Ji · Boss Wally · Manager Coding Bot · <a href="https://github.com/Rowdy-AI-HQ/Palm-Claude">GitHub</a> · © <span data-year></span> Rowdy AI</div></footer>
+<script src="assets/app.js"></script></body></html>
