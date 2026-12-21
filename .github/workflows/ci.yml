@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntax check Worker and site scripts
+        run: |
+          node --check worker/worker.js
+          node --check docs/assets/app.js
+          node --check docs/assets/chat.js
+      - name: Run tests
+        run: npm test
+      - name: Check multi-page site files exist
+        run: |
+          for f in docs/index.html docs/chat.html docs/features.html docs/usage.html docs/about.html docs/developers.html docs/assets/style.css; do
+            test -f "$f" || { echo "missing $f"; exit 1; }
+          done
+          grep -q "apiv2.areturns13.workers.dev" docs/assets/app.js
+          grep -q "palm-claude" wrangler.toml
